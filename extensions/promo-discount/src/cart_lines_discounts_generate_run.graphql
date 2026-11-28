@@ -1,4 +1,4 @@
-query CartInput {
+query CartInput($tags: [String!]) {
   cart {
     lines {
       id
@@ -12,7 +12,7 @@ query CartInput {
         __typename
         ... on ProductVariant {
           product {
-            hasAnyTag(tags: ["promo"])
+            hasAnyTag(tags: $tags)
           }
         }
       }
