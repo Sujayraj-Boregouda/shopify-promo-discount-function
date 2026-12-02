@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage.jsx';
 import FaqPage from './pages/FaqPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import PromoSettingsPage from './pages/PromoSettingsPage.jsx';
 
 export default async () => {
   render(<App />, document.body);
@@ -18,7 +19,8 @@ function App() {
       </s-app-nav>
       <ErrorBoundary>
         <Router>
-          <Route path="/" component={HomePage} />
+          <Route path="/" component={PromoSettingsPage} />
+          <Route path="/faqs" component={HomePage} />
           <Route path="/faq/:id" component={FaqPage} />
           <Route path="/settings" component={SettingsPage} />
           <Route default component={NotFoundPage} />
